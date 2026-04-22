@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hanabi</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section id="setup" class="panel setup-panel">
+        <div>
+          <p class="eyebrow">Cooperative fireworks</p>
+          <h1>Hanabi</h1>
+          <p class="lede">
+            Build five firework stacks from 1 to 5. You can see everyone else's hand,
+            but your own cards stay hidden.
+          </p>
+        </div>
+
+        <form id="new-game-form" class="setup-form">
+          <label>
+            Players
+            <select id="player-count">
+              <option value="2">2 players</option>
+              <option value="3">3 players</option>
+              <option value="4">4 players</option>
+              <option value="5">5 players</option>
+            </select>
+          </label>
+          <div id="player-name-fields" class="player-name-fields"></div>
+          <label>
+            Seed <span class="muted">(optional)</span>
+            <input id="seed" type="number" placeholder="Random" />
+          </label>
+          <button type="submit">Start game</button>
+          <p id="setup-error" class="error" role="alert"></p>
+        </form>
+      </section>
+
+      <section id="game" class="game hidden">
+        <header class="game-header panel">
+          <div>
+            <p class="eyebrow">Turn <span id="turn">1</span></p>
+            <h2><span id="current-player-name"></span>'s turn</h2>
+            <p id="final-round" class="warning hidden"></p>
+          </div>
+          <div class="stats">
+            <div>
+              <span class="stat-label">Score</span>
+              <strong id="score">0/25</strong>
+            </div>
+            <div>
+              <span class="stat-label">Deck</span>
+              <strong id="deck-count">40</strong>
+            </div>
+            <div>
+              <span class="stat-label">Hints</span>
+              <strong id="hints">8/8</strong>
+            </div>
+            <div>
+              <span class="stat-label">Fuses</span>
+              <strong id="fuses">3/3</strong>
+            </div>
+          </div>
+          <button id="new-game-button" type="button" class="secondary">New game</button>
+        </header>
+
+        <section id="last-result" class="toast hidden"></section>
+
+        <section class="board-grid">
+          <aside class="panel">
+            <h3>Fireworks</h3>
+            <div id="fireworks" class="fireworks"></div>
+          </aside>
+
+          <aside class="panel">
+            <h3>Discard pile</h3>
+            <div id="discard-pile" class="discard-pile"></div>
+          </aside>
+        </section>
+
+        <section class="panel">
+          <div class="section-heading">
+            <h3>Players</h3>
+            <p class="muted">The active player's cards are hidden.</p>
+          </div>
+          <div id="players" class="players"></div>
+        </section>
+
+        <section id="actions" class="panel actions-panel">
+          <h3>Choose action</h3>
+          <p id="action-error" class="error" role="alert"></p>
+
+          <div class="actions-grid">
+            <form id="play-form" class="action-card">
+              <h4>Play</h4>
+              <label>
+                Card
+                <select id="play-card"></select>
+              </label>
+              <button type="submit">Play card</button>
+            </form>
+
+            <form id="discard-form" class="action-card">
+              <h4>Discard</h4>
+              <label>
+                Card
+                <select id="discard-card"></select>
+              </label>
+              <button type="submit">Discard card</button>
+            </form>
+
+            <form id="hint-form" class="action-card">
+              <h4>Hint</h4>
+              <label>
+                Player
+                <select id="hint-player"></select>
+              </label>
+              <label>
+                Hint
+                <select id="hint-value"></select>
+              </label>
+              <button type="submit">Give hint</button>
+            </form>
+          </div>
+        </section>
+
+        <section id="game-over" class="panel game-over hidden">
+          <p class="eyebrow">Game over</p>
+          <h2 id="game-over-title"></h2>
+          <p id="game-over-message"></p>
+          <button id="play-again-button" type="button">Play again</button>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
