@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hanabi</title>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <main id="app" class="shell">
+      <section id="setup" class="panel setup-panel">
+        <p class="eyebrow">Cooperative fireworks</p>
+        <h1>Hanabi</h1>
+        <p class="lede">
+          Create a local hot-seat game, pass the screen between players, and use hints to build every firework from 1 to 5.
+        </p>
+
+        <form id="new-game-form" class="setup-form">
+          <label>
+            Players
+            <select id="num-players">
+              <option value="2">2 players</option>
+              <option value="3">3 players</option>
+              <option value="4">4 players</option>
+              <option value="5">5 players</option>
+            </select>
+          </label>
+
+          <div id="player-names" class="name-grid"></div>
+
+          <label>
+            Seed (optional)
+            <input id="seed" type="number" inputmode="numeric" placeholder="Leave blank for a fresh shuffle">
+          </label>
+
+          <button type="submit" class="primary">Start game</button>
+        </form>
+      </section>
+
+      <section id="game" class="game hidden">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Turn <span id="turn-number"></span></p>
+            <h1 id="current-player"></h1>
+          </div>
+          <button id="new-game-button" type="button">New game</button>
+        </header>
+
+        <section id="handoff" class="panel handoff">
+          <p class="eyebrow">Private turn</p>
+          <h2>Pass the device to <span id="handoff-player"></span></h2>
+          <p>Only the current player's own cards are hidden. Everyone else's cards stay visible.</p>
+          <button id="reveal-turn" type="button" class="primary">Show turn</button>
+        </section>
+
+        <div id="board" class="board hidden">
+          <section class="panel status-grid">
+            <div>
+              <span class="label">Score</span>
+              <strong><span id="score"></span>/25</strong>
+            </div>
+            <div>
+              <span class="label">Hints</span>
+              <strong id="hints"></strong>
+            </div>
+            <div>
+              <span class="label">Fuses</span>
+              <strong id="fuses"></strong>
+            </div>
+            <div>
+              <span class="label">Deck</span>
+              <strong id="deck-count"></strong>
+            </div>
+          </section>
+
+          <section id="game-over" class="panel game-over hidden"></section>
+
+          <section class="panel">
+            <div class="section-heading">
+              <h2>Fireworks</h2>
+              <span id="final-round" class="pill hidden"></span>
+            </div>
+            <div id="fireworks" class="fireworks"></div>
+          </section>
+
+          <section class="panel">
+            <h2>Players</h2>
+            <div id="hands" class="hands"></div>
+          </section>
+
+          <section class="panel">
+            <h2>Take action</h2>
+            <p id="action-error" class="error hidden"></p>
+            <div class="actions">
+              <div class="action-card">
+                <h3>Play</h3>
+                <p>Choose one of your hidden cards to attempt to add it to the fireworks.</p>
+                <div id="play-buttons" class="button-row"></div>
+              </div>
+              <div class="action-card">
+                <h3>Discard</h3>
+                <p>Discard one of your hidden cards to recover a hint token.</p>
+                <div id="discard-buttons" class="button-row"></div>
+              </div>
+              <div class="action-card">
+                <h3>Hint</h3>
+                <p>Spend a hint token to point out a color or rank in another player's hand.</p>
+                <form id="hint-form" class="hint-form">
+                  <label>
+                    Player
+                    <select id="hint-target"></select>
+                  </label>
+                  <label>
+                    Type
+                    <select id="hint-type">
+                      <option value="hint_color">Color</option>
+                      <option value="hint_rank">Rank</option>
+                    </select>
+                  </label>
+                  <label id="hint-color-label">
+                    Color
+                    <select id="hint-color"></select>
+                  </label>
+                  <label id="hint-rank-label" class="hidden">
+                    Rank
+                    <select id="hint-rank"></select>
+                  </label>
+                  <button id="hint-submit" type="submit">Give hint</button>
+                </form>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <h2>Discard pile</h2>
+            <div id="discard-pile" class="discard-pile"></div>
+          </section>
+
+          <section class="panel">
+            <h2>Log</h2>
+            <ol id="log" class="log"></ol>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
